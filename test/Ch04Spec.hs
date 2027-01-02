@@ -21,8 +21,10 @@ cases =
   , expect "04.gauher" (R.gauher 1) ([(0,sqrt pi)])
   , expect "04.gaujac" (R.gaujac 1 0 0) ([(0,2)])
   , expect "04.gaucof" (R.gaucof [0] [] 2) ([(0,2)])
-  , expect "04.orthog" (R.orthog [2,0,2/3,0] 2) (([0,0],[sqrt (1/3)]))
+  , expect "04.orthog" (R.orthog [2,0,2/3,0] (replicate 4 0) (replicate 4 0) 2) ([0,0],[2,1/3])
   , expect "04.quad3d" (R.quad3d (\x y z -> x+y+z) unit (const unit) (\_ _ -> unit)) (1.5)
   , expect "04.qsimp" (R.qsimp sin (pi,0) ctl) (-2)
   , expect "04.qromb" (R.qromb sin (0,pi) ctl) 2
+  , expect "04.simpson" (R.simpson 0.5 [0,0.25,1]) (1/3)
+  , expect "04.boole" (R.boole 1 [0,1,16,81,256]) (1024/5)
   ]

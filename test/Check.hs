@@ -11,7 +11,7 @@ import Numeric.Types
 import System.Environment (getArgs)
 import System.Exit (die, exitFailure)
 
-data Outcome = Todo | Pass | Fail String
+data Outcome = Deferred (IO Outcome) | Todo | Pass | Fail String
 type Case = (String, Outcome)
 
 class Eq a => Close a where
@@ -79,7 +79,7 @@ run cases = do
   when (failed > 0 || ("--strict" `elem` flags && not (null pending))) exitFailure
   where
     inspect (n,o) = do
-      result <- try (evaluate o) :: IO (Either SomeException Outcome)
+      result <- try (case o of { Deferred action -> action >>= evaluate; _ -> evaluate o }) :: IO (Either SomeException Outcome)
       let status = either (Fail . displayException) id result
       case status of
         Fail msg -> putStrLn ("FAIL " ++ n ++ " " ++ msg)

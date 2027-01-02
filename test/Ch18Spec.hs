@@ -14,4 +14,8 @@ cases =
   , expect "18.quadmx" (R.quadmx [0,1]) [[1+4/15,0.4*cos 1],[-cos 1/4,1-0.75*sq (cos 1)]]
   , expect "18.fredex" (R.fredex [0,pi/2]) [0,1]
   , expect "18.voltra" (R.voltra (\t -> [t]) (\_ _ -> [[0]]) [0,1]) [[0],[1]]
+  , expect "18.normalInverse" (R.normalInverse eye [1,2] eye) ([1,2])
+  , expect "18.tikhonov" (R.tikhonov eye [2,4] eye 1) ([1,2])
+  , expect "18.backusGilbert" (R.backusGilbert eye eye [1,1] 1) ([0.5,0.5])
+  , expect "18.maxEntropy" (R.maxEntropy eye [1,1] [1,1] 1 ctl) ([1,1])
   ]

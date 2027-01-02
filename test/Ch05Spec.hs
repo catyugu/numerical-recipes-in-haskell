@@ -18,6 +18,13 @@ cases =
   , expect "05.pcshft" (R.pcshft [0,1] unit) ([-1,2])
   , expect "05.pccheb" (R.pccheb [0,0,1]) ([0.5,0,0.5])
   , expect "05.pade" (R.pade [1,1,0.5] 1 1) (([1,0.5],[1,-0.5]))
-  , expect "05.ratlsq" (R.ratlsq id sym 1 0) (([0,1],[1]))
+  , expect "05.ratlsq" (R.ratlsq id sym 1 0) ([0,1],[1],0)
   , expect "05.basis" (R.pccheb [1,2,3] >>= R.chebpc) [1,2,3]
+  , expect "05.lentz" (R.lentz 1 [(1,2),(1,2)] ctl) (1.4)
+  , expect "05.complexDivide" (R.complexDivide 1e200 1e200) (1)
+  , expect "05.complexSqrt" (R.complexSqrt 4) (2)
+  , expect "05.clenshaw" (R.clenshaw [1,2,3] [4] [-1] 1 2) (26)
+  , expect "05.quadratic" (R.quadratic 1 (-3) 2) ([1,2])
+  , expect "05.cubic" (R.cubic (-6) 11 (-6)) ([1,2,3])
+  , expect "05.pathIntegral" (R.pathIntegral id [0,1,2] ctl) (2)
   ]
