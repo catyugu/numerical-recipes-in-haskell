@@ -1,0 +1,67 @@
+cabal-version: 2.4
+name: numerical-recipes-in-haskell
+version: 0.1.0.0
+license: MIT
+license-file: LICENSE
+build-type: Simple
+synopsis: Chapter exercises for numerical programming in Haskell
+
+common settings
+  default-language: Haskell2010
+  build-depends: base >= 4.14 && < 5
+  ghc-options: -Wall
+
+library
+  import: settings
+  hs-source-dirs: src
+  exposed-modules:
+    Numeric.Types
+    Numeric.Ch01
+    Numeric.Ch02
+    Numeric.Ch03
+    Numeric.Ch04
+    Numeric.Ch05
+    Numeric.Ch06
+    Numeric.Ch07
+    Numeric.Ch08
+    Numeric.Ch09
+    Numeric.Ch10
+    Numeric.Ch11
+    Numeric.Ch12
+    Numeric.Ch13
+    Numeric.Ch14
+    Numeric.Ch15
+    Numeric.Ch16
+    Numeric.Ch17
+    Numeric.Ch18
+    Numeric.Ch19
+    Numeric.Ch20
+
+test-suite exercises
+  import: settings
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  build-depends: numerical-recipes-in-haskell
+  other-modules:
+    Check
+    Ch01Spec
+    Ch02Spec
+    Ch03Spec
+    Ch04Spec
+    Ch05Spec
+    Ch06Spec
+    Ch07Spec
+    Ch08Spec
+    Ch09Spec
+    Ch10Spec
+    Ch11Spec
+    Ch12Spec
+    Ch13Spec
+    Ch14Spec
+    Ch15Spec
+    Ch16Spec
+    Ch17Spec
+    Ch18Spec
+    Ch19Spec
+    Ch20Spec
