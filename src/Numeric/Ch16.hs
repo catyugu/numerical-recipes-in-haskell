@@ -1,0 +1,64 @@
+-- | 第 16 章　常微分方程
+module Numeric.Ch16 where
+
+import Numeric.Types
+
+-- | §16.1　经典四阶单步，给起始时刻、状态与步长。
+rk4 :: RHS -> Double -> V -> Double -> Result V
+rk4 _ _ _ _ = Left Pending
+
+-- | §16.1　固定步数积分，保留初值及每步时间。
+rkdumb :: RHS -> Interval -> V -> Int -> Result Path
+rkdumb _ _ _ _ = Left Pending
+
+-- | §16.2　分别用嵌入RK或Bulirsch–Stoer接受一步，返回新状态、实际步长与建议步长。
+rkqs :: RHS -> Double -> V -> Double -> Control -> Result Step
+rkqs _ _ _ _ _ = Left Pending
+
+-- | §16.2　Cash–Karp高阶解及嵌入差。
+rkck :: RHS -> Double -> V -> Double -> Result (V, V)
+rkck _ _ _ _ = Left Pending
+
+-- | §16.2　自适应积分至终点，最后一步截断。
+odeint :: RHS -> Interval -> V -> Control -> Result V
+odeint _ _ _ _ = Left Pending
+
+-- | §16.3　修正中点法，给总步长与子步数。
+mmid :: RHS -> Double -> V -> Double -> Int -> Result V
+mmid _ _ _ _ _ = Left Pending
+
+-- | §16.4　分别用嵌入RK或Bulirsch–Stoer接受一步，返回新状态、实际步长与建议步长。
+bsstep :: RHS -> Double -> V -> Double -> Control -> Result Step
+bsstep _ _ _ _ _ = Left Pending
+
+-- | §16.4　以步长平方为横坐标，分别用多项式、有理式外推至零。
+pzextr :: Path -> Result V
+pzextr _ = Left Pending
+
+-- | §16.4　以步长平方为横坐标，分别用多项式、有理式外推至零。
+rzextr :: Path -> Result V
+rzextr _ = Left Pending
+
+-- | §16.5　对位置相关加速度做Störmer积分，输入位置速度及总步长和子步数。
+stoerm :: RHS -> Double -> V -> V -> Double -> Int -> Result (V, V)
+stoerm _ _ _ _ _ _ = Left Pending
+
+-- | §16.6　分别用Rosenbrock和半隐式外推接受一步。
+stiff :: RHS -> DJac -> Double -> V -> Double -> Control -> Result Step
+stiff _ _ _ _ _ _ = Left Pending
+
+-- | §16.6　书中三分量刚性示例的时间偏导与状态Jacobian。
+jacobn :: Double -> V -> Result (V, M)
+jacobn _ _ = Left Pending
+
+-- | §16.6　书中三分量刚性示例右端。
+derivs :: Double -> V -> Result V
+derivs _ _ = Left Pending
+
+-- | §16.6　冻结Jacobian的半隐式中点，输入总步长和子步数。
+simpr :: RHS -> DJac -> Double -> V -> Double -> Int -> Result V
+simpr _ _ _ _ _ _ = Left Pending
+
+-- | §16.6　分别用Rosenbrock和半隐式外推接受一步。
+stifbs :: RHS -> DJac -> Double -> V -> Double -> Control -> Result Step
+stifbs _ _ _ _ _ _ = Left Pending
